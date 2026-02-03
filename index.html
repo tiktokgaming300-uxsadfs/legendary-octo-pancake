@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This Lines</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #4b6cb7);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* پورے page کا black border */
+        .screen-border {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 5px solid #000;
+            pointer-events: none;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        header, footer {
+            width: calc(100% - 10px);
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 6px #000;
+            font-weight: bold;
+            z-index: 1;
+            padding: 15px 0;
+        }
+
+        header { font-size: 2em; }
+        footer { font-size: 1em; }
+
+        .box {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 500px;
+            border: 4px solid #32cd32;
+            border-radius: 15px;
+            background-color: rgba(0,0,0,0.6);
+            font-size: 1.8em;
+            text-align: center;
+            padding: 30px;
+            margin: 20px 0;
+            line-height: 2;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            color: #fff;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .box span.emoji {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100%{ transform: translateY(0);}
+            50% { transform: translateY(-8px);}
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 1.5em;
+            color: #ff4b5c;
+            animation: heartFloat linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-50px) scale(1); opacity: 0; }
+        }
+
+        /* Rain drops */
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 10px;
+            background: #a0d8f1;
+            opacity: 0.7;
+            animation: rainFall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rainFall {
+            0% { transform: translateY(-10px); opacity: 0.7; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .box { font-size: 1.4em; padding: 20px; }
+            header { font-size: 1.6em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-border"></div>
+
+    <header>بلاس لائن</header>
+
+    <div class="box">
+        <span class="emoji">🫠</span> ٱلْمَحَبَّةُ هِيَ وَلَكِنَّ لَيْسَتْ لِيْ. <span class="emoji">💔</span><span class="emoji">🤕</span>
+    </div>
+
+    <footer>Developed by SD</footer>
+
+    <!-- Floating hearts -->
+    <script>
+        const heartsCount = 15;
+        for(let i=0; i<heartsCount; i++){
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+            heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+            heart.innerText = '💔';
+            document.body.appendChild(heart);
+        }
+
+        // Rain drops
+        const dropsCount = 50;
+        for(let i=0; i<dropsCount; i++){
+            const drop = document.createElement('div');
+            drop.className = 'drop';
+            drop.style.left = Math.random() * 100 + 'vw';
+            drop.style.animationDuration = 1 + Math.random() * 2 + 's';
+            drop.style.height = 5 + Math.random() * 15 + 'px';
+            document.body.appendChild(drop);
+        }
+    </script>
+</body>
+</html>
